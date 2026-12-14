@@ -1,0 +1,31 @@
+# ROS 2 colcon 编译与运行日志产物
+build/
+install/
+log/
+
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# C++ 编译中间文件与编辑器配置
+*.o
+*.so
+*.a
+.vscode/
+.idea/
+compile_commands.json
+
+# 大体积模型权重与临时测试媒体（避免超出 GitHub 100MB 单文件限制）
+*.rknn
+*.onnx
+*.pt
+*.bag
+*.db3
+*.mp4
+*.avi
+
+# 系统临时文件
+.DS_Store
+Thumbs.db

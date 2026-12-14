@@ -10,5 +10,5 @@ docker run -it \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v ~/ros2_ws:/ros2_ws \
   rk3576_humble:v1
-  ## src/下的文件主要是测试用的
+  ## src/下的文件是刚开始测试用的
   

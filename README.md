@@ -10,5 +10,7 @@ docker run -it \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v ~/ros2_ws:/ros2_ws \
   rk3576_humble:v1
-  ## src/下的文件是刚开始测试用的
+  ## src/opencv文件是刚开始测试用的
+  ## 编译问题
+如果在rk7576上直接八核编译的话会死机，24.04官方系统是没有swap虚拟空间的建议分配一下，然后编译的时候可以用一两个核心
   

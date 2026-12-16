@@ -1,4 +1,5 @@
 FROM ros:humble
+
 ENV DEBIAN_FRONTEND=noninteractive
 
 # 1. 基础环境与 GPU/NPU 依赖（保持不变，命中原有缓存）
@@ -29,6 +30,27 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get update && apt-get install -y \
     ros-humble-diagnostic-updater \
     libpcap-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 4. 新增：扫码显示 (src/qr_display) 依赖 —— Qt5 绑定、中文字体、X 工具
+RUN apt-get update && apt-get install -y \
+    python3-pyside2.qtcore \
+    python3-pyside2.qtgui \
+    python3-pyside2.qtwidgets \
+    fonts-noto-cjk \
+    x11-utils \
+    x11-xserver-utils \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# 5. 雷达 (lslidar_ros2) 依赖
+RUN apt-get update && apt-get install -y \
+    libpcl-dev \
+    ros-humble-pcl-conversions \
+    libyaml-cpp-dev \
+    libeigen3-dev \
+    libboost-thread-dev \
+    ros-humble-ament-index-cpp \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /ros2_ws

@@ -48,25 +48,36 @@ class Screen(QWidget):
 
 
 def main():
-    app = QApplication(sys.argv)    # 创建应用对象, 传入命令行参数
-    screen = Screen()   # 创建窗口对象
-    screen_wh = app.primaryScreen().geometry()  #获取显示屏的大小
-    screen.setGeometry(screen_wh)   #将这个大小设置为窗口的大小
+    print("1. 准备创建 QApplication", flush=True)
+    app = QApplication(sys.argv)
+    screen = Screen()
+    screen_wh = app.primaryScreen().geometry()
+    screen.setGeometry(screen_wh)
     screen.show()
+    print("2. 窗口已 show，准备 rclpy.init()", flush=True)
 
     rclpy.init()
+    print("3. rclpy.init() 成功，准备创建节点", flush=True)
     node = rclpy.create_node("qr_display_node")
-
-    #使用ROS2订阅器订阅主题 /qr_data
-    node.create_subscription(String, "/qr_data", lambda m: screen.set_text(m.data), 1) 
+    print("4. 节点创建成功！", flush=True)
+    node.create_subscription(
+        String,
+        "/qr_data",
+        lambda msg: screen.set_text(msg.data),
+        10,)
 
     #用定时器回调来获取消息
     timer = QTimer()
     timer.timeout.connect(lambda: rclpy.spin_once(node, timeout_sec=0))
     timer.start(45)
 
-    app.exec_()  #启动应用循环
+    #退出后销毁
+    ret = app.exec_()
+    node.destroy_node()
+    rclpy.shutdown()
+    sys.exit(ret)
 
-
-if __name__ == "__main__":
-    main()
+    
+    #测试时加上用python3运行时
+#if __name__ == '__main__':
+    #main()

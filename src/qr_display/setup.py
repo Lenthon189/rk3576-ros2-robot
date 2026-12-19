@@ -25,8 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'qr_display_node = qr_display.display:main',
-            'qr_pub_serial_node = qr_display.pub_serial:main',
+            'qr_display_node = qr_display.src.display:main',
+        'qr_pub_serial_node = qr_display.src.pub_serial:main'
         ],
     },
 )

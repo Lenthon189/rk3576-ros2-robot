@@ -24,9 +24,4 @@ def ros_init(node_name, topic_name):
     node = rclpy.create_node(node_name)  # 创建节点
     pub = node.create_publisher(String, topic_name, 1)  # 创建发布者
     return node, pub
-
-
-if __name__ == "__main__":
-    main()
-
     
